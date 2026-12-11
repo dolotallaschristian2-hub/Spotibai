@@ -1,0 +1,10 @@
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\bin\Debug\Spotibai.exe.config
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\bin\Debug\Spotibai.exe
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\bin\Debug\Spotibai.pdb
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.AssemblyReference.cache
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.Form1.resources
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.Properties.Resources.resources
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.GenerateResource.cache
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.CoreCompileInputs.cache
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.exe
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.pdb
