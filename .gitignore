@@ -1,0 +1,16 @@
+
+# Visual Studio temporary files
+.vs/
+*.suo
+*.user
+
+# Build folders
+bin/
+obj/
+
+# Debug files
+*.cache
+
+# Temporary files
+*.tmp
+*.log
