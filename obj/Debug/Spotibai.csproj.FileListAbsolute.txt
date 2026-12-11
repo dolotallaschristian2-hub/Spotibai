@@ -8,3 +8,14 @@ C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.Gener
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.CoreCompileInputs.cache
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.exe
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.pdb
+C:\Spotibai4\bin\Debug\Spotibai.exe.config
+C:\Spotibai4\bin\Debug\Spotibai.exe
+C:\Spotibai4\bin\Debug\Spotibai.pdb
+C:\Spotibai4\obj\Debug\Spotibai.csproj.AssemblyReference.cache
+C:\Spotibai4\obj\Debug\Spotibai.Form1.resources
+C:\Spotibai4\obj\Debug\Spotibai.Properties.Resources.resources
+C:\Spotibai4\obj\Debug\Spotibai.csproj.GenerateResource.cache
+C:\Spotibai4\obj\Debug\Spotibai.csproj.CoreCompileInputs.cache
+C:\Spotibai4\obj\Debug\Spotibai.exe
+C:\Spotibai4\obj\Debug\Spotibai.pdb
+C:\Spotibai4\obj\Debug\Spotibai.Form2.resources
