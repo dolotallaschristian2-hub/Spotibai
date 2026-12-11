@@ -54,7 +54,14 @@ namespace Spotibai
 
         private void button3_Click(object sender, EventArgs e)
         {
+            Form2 upd = new Form2();
 
+            upd.FormClosed += (s, args) =>
+            {
+                this.Show();
+            };
+            upd.Show();
+            this.Hide();
         }
     }
 }
