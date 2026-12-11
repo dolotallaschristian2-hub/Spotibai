@@ -102,7 +102,7 @@
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(87, 36);
             this.button2.TabIndex = 3;
-            this.button2.Text = "Search";
+            this.button2.Text = "Sirch";
             this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
@@ -168,7 +168,7 @@
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(87, 36);
             this.button3.TabIndex = 7;
-            this.button3.Text = "Upload";
+            this.button3.Text = "Aplud";
             this.button3.UseVisualStyleBackColor = false;
             // 
             // panel4
@@ -226,11 +226,12 @@
             // 
             // button4
             // 
-            this.button4.Location = new System.Drawing.Point(978, 27);
+            this.button4.Font = new System.Drawing.Font("Poppins", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button4.Location = new System.Drawing.Point(978, 28);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(68, 42);
             this.button4.TabIndex = 9;
-            this.button4.Text = "button4";
+            this.button4.Text = "Lag en";
             this.button4.UseVisualStyleBackColor = true;
             // 
             // button5
@@ -331,7 +332,7 @@
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button1);
-            this.ForeColor = System.Drawing.Color.White;
+            this.ForeColor = System.Drawing.Color.Black;
             this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "Form1";
             this.Text = "Form1";
