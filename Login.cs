@@ -51,5 +51,30 @@ namespace Spotibai
         {
 
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Register rs = new Register();
+
+            rs.FormClosed += (s, args) =>
+            {
+                this.Show();
+            };
+            rs.Show();
+            this.Hide();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            purgot pr = new purgot();
+
+            pr.FormClosed += (s, args) =>
+            {
+                this.Show();
+            };
+            pr.Show();
+            this.Hide();
+
+        }
     }
 }

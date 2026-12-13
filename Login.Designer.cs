@@ -134,6 +134,7 @@
             this.button3.TabIndex = 9;
             this.button3.Text = "Rejister";
             this.button3.UseVisualStyleBackColor = false;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
             // label5
             // 
@@ -167,6 +168,7 @@
             this.button4.TabIndex = 12;
             this.button4.Text = "Resit";
             this.button4.UseVisualStyleBackColor = false;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // button1
             // 

@@ -1,42 +1,42 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\",
+  "WorkspaceRootPath": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|c:\\users\\administrator\\desktop\\comp 3 spotibai\\spotibai\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|c:\\users\\administrator\\desktop\\comp 3 spotibai\\spotibai\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|c:\\users\\administrator\\desktop\\comp 3 spotibai\\spotibai\\register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|c:\\users\\administrator\\desktop\\comp 3 spotibai\\spotibai\\register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|c:\\users\\christian dolotallas\\source\\repos\\spotibai\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|c:\\users\\administrator\\desktop\\comp 3 spotibai\\spotibai\\purgot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\purgot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:purgot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:register.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{3B5DEBB9-6DE6-421C-B6A0-44F2995F8628}|Spotibai.csproj|solutionrelative:form2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,15 +46,29 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
+              "Title": "Database.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Database.cs",
+              "RelativeDocumentMoniker": "Database.cs",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Database.cs",
+              "RelativeToolTip": "Database.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T07:37:27.001Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "purgot.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\purgot.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\purgot.cs",
               "RelativeDocumentMoniker": "purgot.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\purgot.cs [Design]",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\purgot.cs [Design]",
               "RelativeToolTip": "purgot.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T18:53:34.258Z",
@@ -64,24 +78,10 @@
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Register.cs",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Register.cs",
-              "RelativeDocumentMoniker": "Register.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Register.cs",
-              "RelativeToolTip": "Register.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAD4vxoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T18:49:34.833Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
               "Title": "Register.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Register.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Register.cs",
               "RelativeDocumentMoniker": "Register.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Register.cs [Design]",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Register.cs [Design]",
               "RelativeToolTip": "Register.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T18:42:57.733Z",
@@ -90,13 +90,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 0,
               "Title": "Login.cs",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Login.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Login.cs",
               "RelativeDocumentMoniker": "Login.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Login.cs",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Login.cs",
               "RelativeToolTip": "Login.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAtwCQAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADEAAAAAAAAAAAAmwEsAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T18:06:05.842Z",
               "EditorCaption": "",
@@ -106,9 +106,9 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "Login.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Login.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Login.cs",
               "RelativeDocumentMoniker": "Login.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Login.cs [Design]",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Login.cs [Design]",
               "RelativeToolTip": "Login.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-12T17:02:28.429Z",
@@ -117,11 +117,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "Form1.cs",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Form1.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Form1.cs",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Form1.cs",
               "RelativeToolTip": "Form1.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAD0AAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -131,11 +131,25 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 6,
+              "Title": "Register.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Register.cs",
+              "RelativeDocumentMoniker": "Register.cs",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Register.cs",
+              "RelativeToolTip": "Register.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAD4vxoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T18:49:34.833Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Form1.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Form1.cs",
               "RelativeDocumentMoniker": "Form1.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Form1.cs [Design]",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Form1.cs [Design]",
               "RelativeToolTip": "Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-11T13:50:12.805Z",
@@ -144,29 +158,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Form2.cs",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Form2.cs",
+              "DocumentMoniker": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Form2.cs",
               "RelativeDocumentMoniker": "Form2.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Form2.cs",
+              "ToolTip": "C:\\Users\\Christian Dolotallas\\source\\repos\\Spotibai\\Form2.cs",
               "RelativeToolTip": "Form2.cs",
               "ViewState": "AgIAABUAAAAAAAAAAAArwBUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-11T08:59:30.55Z",
               "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Form2.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Form2.cs",
-              "RelativeDocumentMoniker": "Form2.cs",
-              "ToolTip": "C:\\Users\\Administrator\\Desktop\\COMP 3 SPOTIBAI\\Spotibai\\Form2.cs [Design]",
-              "RelativeToolTip": "Form2.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T08:59:00.259Z",
-              "EditorCaption": " [Design]",
               "OwnerCaption": "%2"
             }
           ]
