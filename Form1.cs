@@ -63,5 +63,18 @@ namespace Spotibai
             upd.Show();
             this.Hide();
         }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            Login lg = new Login();
+
+            lg.FormClosed += (s, args) =>
+            {
+                this.Show();
+            };
+
+            lg.Show();
+            this.Hide();
+        }
     }
 }

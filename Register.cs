@@ -19,7 +19,15 @@ namespace Spotibai
 
         private void button3_Click(object sender, EventArgs e)
         {
+            Login lg = new Login();
 
+            lg.FormClosed += (s, args) =>
+            {
+                this.Show();
+            };
+
+            lg.Show();
+            this.Hide();
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
