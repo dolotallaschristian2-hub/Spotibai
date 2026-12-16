@@ -58,9 +58,12 @@ namespace Spotibai
                         {
                             MessageBox.Show("Login Successful");
                             Form1 fr = new Form1();
+                            fr.ShowLogoutButton();
 
                             fr.FormClosed += (s, args) =>
                             {
+                                textBox1.Clear();
+                                textBox2.Clear();
                                 this.Show();
                             };
                             fr.Show();

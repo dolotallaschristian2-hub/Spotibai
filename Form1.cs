@@ -17,6 +17,12 @@ namespace Spotibai
             InitializeComponent();
         }
 
+        internal void ShowLogoutButton()
+        {
+            button4.Hide();
+            logoutButton.Show();
+        }
+
         private void Form1_Load(object sender, EventArgs e)
         {
 
@@ -75,6 +81,11 @@ namespace Spotibai
 
             lg.Show();
             this.Hide();
+        }
+
+        private void logoutButton_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }
