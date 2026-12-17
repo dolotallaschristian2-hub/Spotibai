@@ -49,12 +49,48 @@ namespace Spotibai
 
         private void button3_Click(object sender, EventArgs e)
         {
-
+            using (OpenFileDialog dlg = new OpenFileDialog()) 
+            {
+                dlg.Filter = "Audio files|*.mp3;*wav;*.m4a|All files|*.*";
+                if(dlg.ShowDialog() == DialogResult.OK)
+                {
+                    txtFileLoc.Text = dlg.FileName;
+                    if (string.IsNullOrWhiteSpace(txtFileLoc.Text))
+                        txtFileLoc.Text = System.IO.Path.GetFileNameWithoutExtension(dlg.FileName);
+                }
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void saveBtn_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtFileLoc.Text) ||
+                string.IsNullOrWhiteSpace(titletxtbox.Text) ||
+                string.IsNullOrWhiteSpace(artisttxtbox.Text))
+            {
+                MessageBox.Show("Choose a file and fill in the title and artist. Album is Optional");
+                return;
+            }
+
+            try
+            {
+                SongService.AddSong(txtFileLoc.Text, titletxtbox.Text.Trim(), artisttxtbox.Text.Trim(), albumtxtbox.Text.Trim());
+                MessageBox.Show("Song Added!");
+                txtFileLoc.Clear(); titletxtbox.Clear(); artisttxtbox.Clear(); albumtxtbox.Clear();
+            }
+            catch (Exception ex) 
+            {
+                MessageBox.Show("Could not add  the song \n\n" + ex.Message);
+            }
         }
     }
 }
