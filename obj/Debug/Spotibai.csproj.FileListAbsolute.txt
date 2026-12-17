@@ -95,3 +95,6 @@ C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.Login.resour
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.purgot.resources
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.Register.resources
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.Up2Date
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Interop.MediaPlayer.dll
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Interop.WMPLib.dll
+C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.ResolveComReference.cache

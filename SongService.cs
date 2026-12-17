@@ -41,5 +41,33 @@ namespace Spotibai
 
             }
         }
+
+        public static List<Song> GetAllSongs() 
+        { 
+            var songs = new List<Song>();
+            string query = "SELECT song_id, title, artist, album, file_path FROM songs ORDER BY date_added DESC";
+
+            using(MySqlConnection con = Database.GetConnection())
+            {
+                con.Open();
+                using (MySqlCommand cmd = new MySqlCommand(query, con))
+                using (MySqlDataReader r = cmd.ExecuteReader())
+                {
+                    while (r.Read())
+                    {
+                        songs.Add(new Song
+                        {
+                            Id = r.GetInt32("song_id"),
+                            Title = r.GetString("title"),
+                            Artist = r.GetString("artist"),
+                            Album = r.IsDBNull(r.GetOrdinal("album")) ? "" : r.GetString("album"),
+                            FilePath = r.GetString("file_path")
+                        });
+                    }
+                }   
+
+            }
+            return songs;
+        }
     }
 }
