@@ -1,4 +1,4 @@
-﻿using System;
+﻿        using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -28,14 +28,7 @@ namespace Spotibai
 
         private void button2_Click(object sender, EventArgs e)
         {
-            String user = textBox1.Text;
-            String pass = textBox2.Text;
-
-            if (user == "" || pass == "")
-            {
-                MessageBox.Show("Please Enter Your Username or Password");
-                return;
-            }
+            string query = "Select user_id,username,role FROM users WHERE username = @u AND password = @p";
 
             try
             {
@@ -43,36 +36,33 @@ namespace Spotibai
                 {
                     con.Open();
 
-                    string query = "SELECT COUNT(*) FROM users " +
-                                   "WHERE username = @username " +
-                                   "AND password = @password";
-
                     using (MySqlCommand cmd = new MySqlCommand(query, con))
                     {
-                        cmd.Parameters.AddWithValue("@username", user);
-                        cmd.Parameters.AddWithValue("@password", pass);
+                        cmd.Parameters.AddWithValue("@u", textBox1.Text.Trim());
+                        cmd.Parameters.AddWithValue("@p", textBox2.Text);
 
-                        int result = Convert.ToInt32(cmd.ExecuteScalar());
-
-                        if (result > 0)
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
                         {
-                            MessageBox.Show("Login Successful");
-                            Form1 fr = new Form1();
-                            fr.ShowLogoutButton();
-
-                            fr.FormClosed += (s, args) =>
+                            if (reader.Read())
                             {
-                                textBox1.Clear();
-                                textBox2.Clear();
-                                this.Show();
-                            };
-                            fr.Show();
-                            this.Hide();
+                                Session.UserId = reader.GetInt32("user_id");
+                                Session.Username = reader.GetString("username");
+                                Session.Role = reader.GetString("role");
 
-                        }
-                        else
-                        {
-                            MessageBox.Show("Incorrect Username or Password");
+                                Form1 main = new Form1();
+                                main.ShowLogoutButton();
+                                main.FormClosed += (s, args) =>
+                                {
+                                    this.Close();
+                                };
+                                main.Show();
+                                this.Hide();
+                            }
+                            else
+                            {
+                                MessageBox.Show("Incorrect username or password");
+                            }
+
                         }
                     }
                 }

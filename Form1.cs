@@ -25,7 +25,7 @@ namespace Spotibai
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            this.Text = "SpotiBai - " + Session.Username + " (" + Session.Role + ")";
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -85,7 +85,11 @@ namespace Spotibai
 
         private void logoutButton_Click(object sender, EventArgs e)
         {
+            Session.Logout();
             this.Close();
         }
+
+
+       
     }
 }
