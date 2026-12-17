@@ -16,6 +16,15 @@ namespace Spotibai
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            try
+            {
+                Database.InitializeTables();
+            }
+            catch(Exception e)
+            {
+                MessageBox.Show("Couldn't set up the Database. Is  Mysql Running?\n\n" + e.Message);
+                return;
+            }
             Application.Run(new Form1());
         }
     }
