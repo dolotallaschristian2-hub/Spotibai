@@ -98,3 +98,38 @@ C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.Up2Da
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Interop.MediaPlayer.dll
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Interop.WMPLib.dll
 C:\Users\JM\Desktop\Coding Shi\Spotibai\Spotibai\obj\Debug\Spotibai.csproj.ResolveComReference.cache
+C:\Spotibai4\bin\Debug\BouncyCastle.Cryptography.dll
+C:\Spotibai4\bin\Debug\Google.Protobuf.dll
+C:\Spotibai4\bin\Debug\K4os.Compression.LZ4.dll
+C:\Spotibai4\bin\Debug\K4os.Compression.LZ4.Streams.dll
+C:\Spotibai4\bin\Debug\K4os.Hash.xxHash.dll
+C:\Spotibai4\bin\Debug\MySql.Data.dll
+C:\Spotibai4\bin\Debug\System.Buffers.dll
+C:\Spotibai4\bin\Debug\System.Configuration.ConfigurationManager.dll
+C:\Spotibai4\bin\Debug\System.IO.Pipelines.dll
+C:\Spotibai4\bin\Debug\System.Memory.dll
+C:\Spotibai4\bin\Debug\System.Numerics.Vectors.dll
+C:\Spotibai4\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+C:\Spotibai4\bin\Debug\System.Threading.Tasks.Extensions.dll
+C:\Spotibai4\bin\Debug\ZstdSharp.dll
+C:\Spotibai4\bin\Debug\BouncyCastle.Cryptography.xml
+C:\Spotibai4\bin\Debug\Google.Protobuf.pdb
+C:\Spotibai4\bin\Debug\Google.Protobuf.xml
+C:\Spotibai4\bin\Debug\K4os.Compression.LZ4.xml
+C:\Spotibai4\bin\Debug\K4os.Compression.LZ4.Streams.xml
+C:\Spotibai4\bin\Debug\K4os.Hash.xxHash.xml
+C:\Spotibai4\bin\Debug\MySql.Data.xml
+C:\Spotibai4\bin\Debug\System.Buffers.xml
+C:\Spotibai4\bin\Debug\System.Configuration.ConfigurationManager.xml
+C:\Spotibai4\bin\Debug\System.IO.Pipelines.xml
+C:\Spotibai4\bin\Debug\System.Memory.xml
+C:\Spotibai4\bin\Debug\System.Numerics.Vectors.xml
+C:\Spotibai4\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+C:\Spotibai4\bin\Debug\System.Threading.Tasks.Extensions.xml
+C:\Spotibai4\obj\Debug\Interop.MediaPlayer.dll
+C:\Spotibai4\obj\Debug\Interop.WMPLib.dll
+C:\Spotibai4\obj\Debug\Spotibai.csproj.ResolveComReference.cache
+C:\Spotibai4\obj\Debug\Spotibai.Login.resources
+C:\Spotibai4\obj\Debug\Spotibai.purgot.resources
+C:\Spotibai4\obj\Debug\Spotibai.Register.resources
+C:\Spotibai4\obj\Debug\Spotibai.csproj.Up2Date

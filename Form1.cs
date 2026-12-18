@@ -10,7 +10,10 @@ using System.Windows.Forms;
 
 namespace Spotibai
 {
+   
     public partial class Form1 : Form
+
+
     {
         //Variables
         private WMPLib.WindowsMediaPlayer player = new WMPLib.WindowsMediaPlayer();
@@ -22,13 +25,57 @@ namespace Spotibai
         private Random rng = new Random();
         private Timer progressTimer = new Timer { Interval = 500 };
         private Playlist currentPlaylist = null;
-
+        private bool _isSearching;
+        private bool _suppressSelectionPlayback;
 
         public Form1()
         {
             InitializeComponent();
         }
 
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            string query = textBox1.Text.Trim();
+
+            if (query == "Search..." || query == "Search songs or artists...")
+                query = string.Empty;
+
+            _isSearching = true;
+            _suppressSelectionPlayback = true;
+            try
+            {
+                List<Song> results = SongService.SearchSongs(query);
+                BindSongResults(results);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Search failed: " + ex.Message);
+            }
+            finally
+            {
+                _suppressSelectionPlayback = false;
+                _isSearching = false;
+            }
+        }
+
+        private void BindSongResults(List<Song> results)
+        {
+
+            songs = results ?? new List<Song>();
+
+            _suppressSelectionPlayback = true;
+            try
+            {
+                songlist.DataSource = null;
+                songlist.DataSource = songs;
+                songlist.DisplayMember = "Title";
+                songlist.ClearSelected();
+            }
+            finally
+            {
+                _suppressSelectionPlayback = false;
+            }
+        }
         internal void ShowLogoutButton()
         {
             button4.Hide();
@@ -37,6 +84,9 @@ namespace Spotibai
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            textBox1.TextChanged -= txtSearch_TextChanged;
+            textBox1.TextChanged += txtSearch_TextChanged;
+
             bool loggedIn = !Session.isGuest;
             playlist.Visible = button12.Visible = loggedIn;
 
@@ -76,7 +126,7 @@ namespace Spotibai
 
         private void button2_Click(object sender, EventArgs e)
         {
-
+            txtSearch_TextChanged(sender, e);
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -289,7 +339,13 @@ namespace Spotibai
 
         private void songlist_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_isSearching || _suppressSelectionPlayback)
+                return;
 
+            if (songlist.SelectedItem is Song selectedSong)
+            {
+                currentSong = selectedSong;
+            }
         }
 
         private void songlist_DoubleClick_1(object sender, EventArgs e)

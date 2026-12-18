@@ -40,7 +40,7 @@ namespace Spotibai
         public static int Create(int userId, string name)
         {
             using (MySqlConnection con = Database.GetConnection())
-            {
+            {   
                 con.Open();
                 string q = "INSERT INTO playlists (user_id, name) VALUES (@u, @n)";
                 using (MySqlCommand cmd = new MySqlCommand(q, con))
