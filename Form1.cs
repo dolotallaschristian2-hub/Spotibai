@@ -170,8 +170,15 @@ namespace Spotibai
         {
             Form2 upd = new Form2();
 
-            upd.FormClosed += (s, args) => LoadSongs();
-            
+            upd.FormClosed += (s, args) =>
+            {
+                this.Show();
+                LoadSongs();
+
+                if (upd.LoginRequested)
+                    button4_Click(this, EventArgs.Empty);
+            };
+
             upd.Show();
             this.Hide();
         }

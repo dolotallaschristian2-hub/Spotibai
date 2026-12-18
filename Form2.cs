@@ -12,6 +12,7 @@ namespace Spotibai
 {
     public partial class Form2 : Form
     {
+        internal bool LoginRequested = false;
         public Form2()
         {
             InitializeComponent();
@@ -39,7 +40,8 @@ namespace Spotibai
 
         private void Form2_Load(object sender, EventArgs e)
         {
-
+            button2.Click += button2_Click;
+            button2.Visible = label2.Visible = Session.isGuest;
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -63,14 +65,12 @@ namespace Spotibai
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Form1 f = new Form1();
-            f.Show();
-            this.Hide();
+            
         }
 
         private void label5_Click(object sender, EventArgs e)
         {
-
+            this.Close();
         }
 
         private void saveBtn_Click(object sender, EventArgs e)
@@ -93,6 +93,13 @@ namespace Spotibai
             {
                 MessageBox.Show("Could not add  the song \n\n" + ex.Message);
             }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            LoginRequested = true;
+            this.Close();
+
         }
     }
 }
