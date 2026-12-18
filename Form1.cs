@@ -27,29 +27,35 @@ namespace Spotibai
         private Playlist currentPlaylist = null;
         private bool _isSearching;
         private bool _suppressSelectionPlayback;
+        private List<Song> viewSongs = new List<Song>();
+        private List<Playlist> allPlaylists = new List<Playlist>();
+
 
         public Form1()
         {
             InitializeComponent();
         }
 
+        private string SearchText()
+        {
+            string q = textBox1.Text.Trim();
+            if (q == "Search..." || q == "Search songs or artists...") return "";
+            return q;
+        }
+        private static bool HasText(string text, string q)
+        {
+            return text != null && text.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            string query = textBox1.Text.Trim();
-
-            if (query == "Search..." || query == "Search songs or artists...")
-                query = string.Empty;
-
             _isSearching = true;
             _suppressSelectionPlayback = true;
             try
             {
-                List<Song> results = SongService.SearchSongs(query);
-                BindSongResults(results);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Search failed: " + ex.Message);
+                FillPlaylistList(null);
+                ApplySongFilter();
+
             }
             finally
             {
@@ -60,7 +66,6 @@ namespace Spotibai
 
         private void BindSongResults(List<Song> results)
         {
-
             songs = results ?? new List<Song>();
 
             _suppressSelectionPlayback = true;
@@ -68,14 +73,25 @@ namespace Spotibai
             {
                 songlist.DataSource = null;
                 songlist.DataSource = songs;
-                songlist.DisplayMember = "Title";
                 songlist.ClearSelected();
             }
             finally
             {
                 _suppressSelectionPlayback = false;
             }
+            if (currentSong != null)
+                currentIndex = songs.FindIndex(x => x.Id == currentSong.Id);
         }
+
+        private void ApplySongFilter()
+        {
+            string q = SearchText();
+            List<Song> shown = q == ""
+                ? viewSongs
+                : viewSongs.Where(s => HasText(s.Title, q) || HasText(s.Artist, q) || HasText(s.Album, q)).ToList();
+            BindSongResults(shown);
+        }
+
         internal void ShowLogoutButton()
         {
             button4.Hide();
@@ -107,7 +123,13 @@ namespace Spotibai
             progressTimer.Tick += ProgressTimer_Tick;
             progressTimer.Start();
 
-            this.VisibleChanged += (s, a) => { if (!Visible) player.controls.pause(); };
+            this.VisibleChanged += (s, a) => 
+            {
+                if (!Visible)
+                    player.controls.pause();
+                else
+                    LoadSongs();
+            };
             this.FormClosing += (s, a) => { progressTimer.Stop(); player.controls.stop(); player.close(); };
 
             ReloadViews(null);
@@ -177,16 +199,12 @@ namespace Spotibai
         {
             try
             {
-                songs = currentPlaylist == null
-                    ? SongService.GetAllSongs()
-                    : PlaylistService.GetSongs(currentPlaylist.Id);
+                viewSongs = currentPlaylist == null
+                ? SongService.GetAllSongs()
+                : PlaylistService.GetSongs(currentPlaylist.Id);
 
-                songlist.DataSource = null;
-                songlist.DataSource = songs;
-
-
-                if (currentSong != null) 
-                    currentIndex = songs.FindIndex(x => x.Id == currentSong.Id);
+                ApplySongFilter();
+               
             }
             catch (Exception ex)
             {
@@ -372,26 +390,69 @@ namespace Spotibai
 
         private void ReloadViews(int? selectId)
         {
+            allPlaylists = Session.UserId.HasValue
+            ? PlaylistService.GetForUser(Session.UserId.Value)
+            : new List<Playlist>();
+
+            FillPlaylistList(selectId);
+
+
+            currentPlaylist = playlist.SelectedItem as Playlist;
+            UpdateHeader();
+            LoadSongs();
+        }
+
+        private void FillPlaylistList(int? selectId)
+        {
+            string q = SearchText();
+            int keepId = selectId ?? (currentPlaylist != null ? currentPlaylist.Id : -1);
+
             playlist.SelectedIndexChanged -= playlist_Changed;
             playlist.Items.Clear();
             playlist.Items.Add("All songs");
             int select = 0;
 
-            if (Session.UserId.HasValue)
+            foreach (Playlist p in allPlaylists)
             {
-                foreach (Playlist p in PlaylistService.GetForUser(Session.UserId.Value))
-                {
-                    int idx = playlist.Items.Add(p);
-                    if (selectId.HasValue && p.Id == selectId.Value) select = idx;
-                }
+                bool show = q == "" || HasText(p.Name, q) || p.Id == keepId;
+                if (!show) continue;
+
+                int idx = playlist.Items.Add(p);
+                if (p.Id == keepId) select = idx;
             }
 
             playlist.SelectedIndex = select;
             playlist.SelectedIndexChanged += playlist_Changed;
 
-            currentPlaylist = playlist.SelectedItem as Playlist;
-            UpdateHeader();
-            LoadSongs();
+        }
+
+        private void DeleteSongFlow(Song song)
+        {
+            var answer = MessageBox.Show(
+            "Delete \"" + song.Title + "\" for everyone? It will also be removed from all playlists.",
+            "Delete song", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            if (answer != DialogResult.Yes) return;
+
+            if (currentSong != null && currentSong.Id == song.Id)
+            {
+                player.controls.stop();
+                player.URL = "";
+                currentSong = null;
+                currentIndex = -1;
+                label2.Text = "SONG TITLE";
+                label3.Text = "Artist Name";
+                button7.Text = "Ple";
+            }
+
+            try
+            {
+                SongService.DeleteSong(song);
+                LoadSongs();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not delete the song.\n\n" + ex.Message);
+            }
         }
 
         private void label4_Click(object sender, EventArgs e)
@@ -494,6 +555,12 @@ namespace Spotibai
                     PlaylistService.RemoveSong(currentPlaylist.Id, song.Id);
                     LoadSongs();
                 });
+            }
+
+            if (Session.isAdmin)
+            {
+                menu.Items.Add(new ToolStripSeparator());
+                menu.Items.Add("Delete song (admin)", null, (s2, a2) => DeleteSongFlow(song));
             }
 
             menu.Show(anchor, where);

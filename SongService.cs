@@ -120,5 +120,31 @@ namespace Spotibai
 
             return songs;
         }
+
+        public static void DeleteSong(Song song)
+        {
+            if (!Session.isAdmin)
+                throw new UnauthorizedAccessException("Only admins can delete songs.");
+
+            using (MySqlConnection con = Database.GetConnection())
+            {
+                con.Open();
+                using (MySqlCommand cmd = new MySqlCommand("DELETE FROM songs WHERE song_id = @id", con))
+                {
+                    cmd.Parameters.AddWithValue("@id", song.Id);
+                    cmd.ExecuteNonQuery();  
+                }
+            }
+            try
+            {
+                string full = song.FullPath;
+                if (full.StartsWith(MusicFolder, StringComparison.OrdinalIgnoreCase) && File.Exists(full))
+                    File.Delete(full);
+            }
+            catch (IOException)
+            {
+
+            }
+        }
     }
 }

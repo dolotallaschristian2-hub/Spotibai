@@ -63,7 +63,9 @@ namespace Spotibai
 
         private void button1_Click(object sender, EventArgs e)
         {
-
+            Form1 f = new Form1();
+            f.Show();
+            this.Hide();
         }
 
         private void label5_Click(object sender, EventArgs e)

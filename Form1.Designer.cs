@@ -162,7 +162,7 @@
             this.songlist.ItemHeight = 40;
             this.songlist.Location = new System.Drawing.Point(14, 66);
             this.songlist.Name = "songlist";
-            this.songlist.Size = new System.Drawing.Size(638, 404);
+            this.songlist.Size = new System.Drawing.Size(638, 444);
             this.songlist.TabIndex = 1;
             this.songlist.SelectedIndexChanged += new System.EventHandler(this.songlist_SelectedIndexChanged);
             this.songlist.DoubleClick += new System.EventHandler(this.songlist_DoubleClick_1);
