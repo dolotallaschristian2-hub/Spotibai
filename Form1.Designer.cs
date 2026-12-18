@@ -35,11 +35,13 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.vScrollBar1 = new System.Windows.Forms.VScrollBar();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.songlist = new System.Windows.Forms.ListBox();
             this.vScrollBar2 = new System.Windows.Forms.VScrollBar();
             this.panel3 = new System.Windows.Forms.Panel();
             this.vScrollBar3 = new System.Windows.Forms.VScrollBar();
             this.button3 = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.trackProgress = new System.Windows.Forms.TrackBar();
             this.button10 = new System.Windows.Forms.Button();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -53,14 +55,16 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.button4 = new System.Windows.Forms.Button();
             this.logoutButton = new System.Windows.Forms.Button();
-            this.songlist = new System.Windows.Forms.ListBox();
-            this.trackProgress = new System.Windows.Forms.TrackBar();
+            this.playlist = new System.Windows.Forms.ListBox();
+            this.button11 = new System.Windows.Forms.Button();
+            this.button12 = new System.Windows.Forms.Button();
+            this.label6 = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel4.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackProgress)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // button1
@@ -69,7 +73,7 @@
             this.button1.BackgroundImage = global::Spotibai.Properties.Resources.spotibai_Logo1;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Location = new System.Drawing.Point(23, 21);
-            this.button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button1.Margin = new System.Windows.Forms.Padding(4);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(103, 92);
             this.button1.TabIndex = 0;
@@ -94,7 +98,7 @@
             this.textBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.textBox1.ForeColor = System.Drawing.Color.White;
             this.textBox1.Location = new System.Drawing.Point(389, 42);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.textBox1.Margin = new System.Windows.Forms.Padding(4);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(543, 34);
             this.textBox1.TabIndex = 2;
@@ -106,7 +110,7 @@
             this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ForeColor = System.Drawing.Color.White;
             this.button2.Location = new System.Drawing.Point(959, 42);
-            this.button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button2.Margin = new System.Windows.Forms.Padding(4);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(116, 44);
             this.button2.TabIndex = 3;
@@ -117,9 +121,11 @@
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.Gray;
+            this.panel1.Controls.Add(this.button12);
+            this.panel1.Controls.Add(this.playlist);
             this.panel1.Controls.Add(this.vScrollBar1);
             this.panel1.Location = new System.Drawing.Point(23, 121);
-            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(348, 548);
             this.panel1.TabIndex = 4;
@@ -136,14 +142,31 @@
             // panel2
             // 
             this.panel2.BackColor = System.Drawing.Color.Gray;
+            this.panel2.Controls.Add(this.label6);
+            this.panel2.Controls.Add(this.button11);
             this.panel2.Controls.Add(this.songlist);
             this.panel2.Controls.Add(this.vScrollBar2);
             this.panel2.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.25F);
             this.panel2.Location = new System.Drawing.Point(389, 121);
-            this.panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel2.Margin = new System.Windows.Forms.Padding(4);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(684, 548);
             this.panel2.TabIndex = 5;
+            // 
+            // songlist
+            // 
+            this.songlist.BackColor = System.Drawing.Color.Gray;
+            this.songlist.Font = new System.Drawing.Font("Poppins", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.songlist.ForeColor = System.Drawing.Color.White;
+            this.songlist.FormattingEnabled = true;
+            this.songlist.ItemHeight = 40;
+            this.songlist.Location = new System.Drawing.Point(14, 66);
+            this.songlist.Name = "songlist";
+            this.songlist.Size = new System.Drawing.Size(638, 404);
+            this.songlist.TabIndex = 1;
+            this.songlist.SelectedIndexChanged += new System.EventHandler(this.songlist_SelectedIndexChanged);
+            this.songlist.DoubleClick += new System.EventHandler(this.songlist_DoubleClick_1);
+            this.songlist.MouseDown += new System.Windows.Forms.MouseEventHandler(this.songlist_MouseDown);
             // 
             // vScrollBar2
             // 
@@ -157,7 +180,7 @@
             this.panel3.BackColor = System.Drawing.Color.Gray;
             this.panel3.Controls.Add(this.vScrollBar3);
             this.panel3.Location = new System.Drawing.Point(1095, 121);
-            this.panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel3.Margin = new System.Windows.Forms.Padding(4);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(300, 548);
             this.panel3.TabIndex = 6;
@@ -177,7 +200,7 @@
             this.button3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button3.ForeColor = System.Drawing.Color.Black;
             this.button3.Location = new System.Drawing.Point(1095, 42);
-            this.button3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button3.Margin = new System.Windows.Forms.Padding(4);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(116, 44);
             this.button3.TabIndex = 7;
@@ -203,16 +226,24 @@
             this.panel4.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.panel4.ForeColor = System.Drawing.Color.Black;
             this.panel4.Location = new System.Drawing.Point(23, 688);
-            this.panel4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.panel4.Margin = new System.Windows.Forms.Padding(4);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(1371, 134);
             this.panel4.TabIndex = 8;
+            // 
+            // trackProgress
+            // 
+            this.trackProgress.Location = new System.Drawing.Point(428, 66);
+            this.trackProgress.Name = "trackProgress";
+            this.trackProgress.Size = new System.Drawing.Size(540, 56);
+            this.trackProgress.TabIndex = 11;
+            this.trackProgress.TickStyle = System.Windows.Forms.TickStyle.None;
             // 
             // button10
             // 
             this.button10.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button10.Location = new System.Drawing.Point(1111, 49);
-            this.button10.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button10.Margin = new System.Windows.Forms.Padding(4);
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(75, 30);
             this.button10.TabIndex = 10;
@@ -248,7 +279,7 @@
             // button9
             // 
             this.button9.Location = new System.Drawing.Point(868, 15);
-            this.button9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button9.Margin = new System.Windows.Forms.Padding(4);
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(100, 42);
             this.button9.TabIndex = 7;
@@ -258,7 +289,7 @@
             // button8
             // 
             this.button8.Location = new System.Drawing.Point(760, 15);
-            this.button8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button8.Margin = new System.Windows.Forms.Padding(4);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(100, 42);
             this.button8.TabIndex = 6;
@@ -268,7 +299,7 @@
             // button7
             // 
             this.button7.Location = new System.Drawing.Point(644, 7);
-            this.button7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button7.Margin = new System.Windows.Forms.Padding(4);
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(108, 57);
             this.button7.TabIndex = 5;
@@ -279,7 +310,7 @@
             // 
             this.button6.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button6.Location = new System.Drawing.Point(536, 17);
-            this.button6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button6.Margin = new System.Windows.Forms.Padding(4);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(100, 42);
             this.button6.TabIndex = 4;
@@ -291,7 +322,7 @@
             this.button5.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button5.ForeColor = System.Drawing.Color.Black;
             this.button5.Location = new System.Drawing.Point(428, 17);
-            this.button5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button5.Margin = new System.Windows.Forms.Padding(4);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(100, 42);
             this.button5.TabIndex = 3;
@@ -327,7 +358,7 @@
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.White;
             this.pictureBox1.Location = new System.Drawing.Point(16, 15);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(133, 98);
             this.pictureBox1.TabIndex = 0;
@@ -337,7 +368,7 @@
             // 
             this.button4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button4.Location = new System.Drawing.Point(1304, 34);
-            this.button4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.button4.Margin = new System.Windows.Forms.Padding(4);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(91, 52);
             this.button4.TabIndex = 9;
@@ -349,7 +380,7 @@
             // 
             this.logoutButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.logoutButton.Location = new System.Drawing.Point(1304, 34);
-            this.logoutButton.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.logoutButton.Margin = new System.Windows.Forms.Padding(4);
             this.logoutButton.Name = "logoutButton";
             this.logoutButton.Size = new System.Drawing.Size(91, 52);
             this.logoutButton.TabIndex = 10;
@@ -358,27 +389,58 @@
             this.logoutButton.Visible = false;
             this.logoutButton.Click += new System.EventHandler(this.logoutButton_Click);
             // 
-            // songlist
+            // playlist
             // 
-            this.songlist.BackColor = System.Drawing.Color.Gray;
-            this.songlist.Font = new System.Drawing.Font("Poppins", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.songlist.ForeColor = System.Drawing.Color.White;
-            this.songlist.FormattingEnabled = true;
-            this.songlist.ItemHeight = 40;
-            this.songlist.Location = new System.Drawing.Point(17, 20);
-            this.songlist.Name = "songlist";
-            this.songlist.Size = new System.Drawing.Size(638, 484);
-            this.songlist.TabIndex = 1;
-            this.songlist.SelectedIndexChanged += new System.EventHandler(this.songlist_SelectedIndexChanged);
-            this.songlist.DoubleClick += new System.EventHandler(this.songlist_DoubleClick_1);
+            this.playlist.BackColor = System.Drawing.Color.Gray;
+            this.playlist.Font = new System.Drawing.Font("Poppins", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.playlist.ForeColor = System.Drawing.Color.White;
+            this.playlist.FormattingEnabled = true;
+            this.playlist.ItemHeight = 40;
+            this.playlist.Location = new System.Drawing.Point(12, 15);
+            this.playlist.Name = "playlist";
+            this.playlist.Size = new System.Drawing.Size(303, 444);
+            this.playlist.TabIndex = 1;
+            this.playlist.EnabledChanged += new System.EventHandler(this.playlist_EnabledChanged);
             // 
-            // trackProgress
+            // button11
             // 
-            this.trackProgress.Location = new System.Drawing.Point(428, 66);
-            this.trackProgress.Name = "trackProgress";
-            this.trackProgress.Size = new System.Drawing.Size(540, 56);
-            this.trackProgress.TabIndex = 11;
-            this.trackProgress.TickStyle = System.Windows.Forms.TickStyle.None;
+            this.button11.BackColor = System.Drawing.Color.Lime;
+            this.button11.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.button11.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button11.ForeColor = System.Drawing.Color.Black;
+            this.button11.Location = new System.Drawing.Point(536, 15);
+            this.button11.Margin = new System.Windows.Forms.Padding(4);
+            this.button11.Name = "button11";
+            this.button11.Size = new System.Drawing.Size(116, 44);
+            this.button11.TabIndex = 11;
+            this.button11.Text = "Dilit";
+            this.button11.UseVisualStyleBackColor = false;
+            this.button11.Click += new System.EventHandler(this.button11_Click);
+            // 
+            // button12
+            // 
+            this.button12.BackColor = System.Drawing.Color.Lime;
+            this.button12.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.button12.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.button12.ForeColor = System.Drawing.Color.Black;
+            this.button12.Location = new System.Drawing.Point(200, 477);
+            this.button12.Margin = new System.Windows.Forms.Padding(4);
+            this.button12.Name = "button12";
+            this.button12.Size = new System.Drawing.Size(116, 44);
+            this.button12.TabIndex = 8;
+            this.button12.Text = "Nyu Plelist";
+            this.button12.UseVisualStyleBackColor = false;
+            this.button12.Click += new System.EventHandler(this.button12_Click);
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Poppins", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(10, 15);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(179, 40);
+            this.label6.TabIndex = 12;
+            this.label6.Text = "PlaylistName";
             // 
             // Form1
             // 
@@ -405,11 +467,12 @@
             this.Load += new System.EventHandler(this.Form1_Load);
             this.panel1.ResumeLayout(false);
             this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.trackProgress)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -444,6 +507,10 @@
         private System.Windows.Forms.Button logoutButton;
         private System.Windows.Forms.ListBox songlist;
         private System.Windows.Forms.TrackBar trackProgress;
+        private System.Windows.Forms.ListBox playlist;
+        private System.Windows.Forms.Button button12;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Button button11;
     }
 }
 

@@ -21,6 +21,7 @@ namespace Spotibai
         private int loopMode = 0;
         private Random rng = new Random();
         private Timer progressTimer = new Timer { Interval = 500 };
+        private Playlist currentPlaylist = null;
 
 
         public Form1()
@@ -36,7 +37,13 @@ namespace Spotibai
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            LoadSongs();
+            bool loggedIn = !Session.isGuest;
+            playlist.Visible = button12.Visible = loggedIn;
+
+            songlist.DoubleClick += (s, a) => PlaySong(songlist.SelectedIndex);
+            songlist.MouseDown += songlist_MouseDown;
+
+            
             button5.Click += shuffleBtn_Click;
             button6.Click += prevBtn_Click;
             button7.Click += pauseplayBtn_Click;
@@ -52,6 +59,8 @@ namespace Spotibai
 
             this.VisibleChanged += (s, a) => { if (!Visible) player.controls.pause(); };
             this.FormClosing += (s, a) => { progressTimer.Stop(); player.controls.stop(); player.close(); };
+
+            ReloadViews(null);
 
         }
 
@@ -117,17 +126,22 @@ namespace Spotibai
         private void LoadSongs()
         {
             try
-            {   
-                songs = SongService.GetAllSongs();
+            {
+                songs = currentPlaylist == null
+                    ? SongService.GetAllSongs()
+                    : PlaylistService.GetSongs(currentPlaylist.Id);
+
                 songlist.DataSource = null;
                 songlist.DataSource = songs;
 
-                if(currentSong != null) 
+
+                if (currentSong != null) 
                     currentIndex = songs.FindIndex(x => x.Id == currentSong.Id);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not load songs.\n\n" + ex.Message);
+                string detail = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
+                MessageBox.Show("Could not load songs.\n\n" + ex.Message + "\n\n" + detail);
             }
         }
 
@@ -294,6 +308,36 @@ namespace Spotibai
             label2.Text = song.Title;
         }
 
+        private void UpdateHeader()
+        {
+            label6.Text = currentPlaylist == null ? "All songs" : currentPlaylist.Name;
+            button11.Visible = currentPlaylist != null && !Session.isGuest;
+        }
+
+        private void ReloadViews(int? selectId)
+        {
+            playlist.SelectedIndexChanged -= playlist_Changed;
+            playlist.Items.Clear();
+            playlist.Items.Add("All songs");
+            int select = 0;
+
+            if (Session.UserId.HasValue)
+            {
+                foreach (Playlist p in PlaylistService.GetForUser(Session.UserId.Value))
+                {
+                    int idx = playlist.Items.Add(p);
+                    if (selectId.HasValue && p.Id == selectId.Value) select = idx;
+                }
+            }
+
+            playlist.SelectedIndex = select;
+            playlist.SelectedIndexChanged += playlist_Changed;
+
+            currentPlaylist = playlist.SelectedItem as Playlist;
+            UpdateHeader();
+            LoadSongs();
+        }
+
         private void label4_Click(object sender, EventArgs e)
         {
 
@@ -302,6 +346,101 @@ namespace Spotibai
         private void trackBar1_Scroll(object sender, EventArgs e)
         {
 
+        }
+
+        private void button12_Click(object sender, EventArgs e)
+        {
+            string name = Prompt.Show("Playlist name:");
+            if (string.IsNullOrWhiteSpace(name)) return;
+
+            try
+            {
+                int id = PlaylistService.Create(Session.UserId.Value, name.Trim());
+                ReloadViews(id);   // jump straight into the new playlist
+            }
+            catch (Exception ex) { MessageBox.Show("Could not create the playlist.\n\n" + ex.Message); }
+
+        }
+
+        private void button11_Click(object sender, EventArgs e)
+        {
+            if (currentPlaylist == null) return;
+
+            var answer = MessageBox.Show("Delete \"" + currentPlaylist.Name + "\"? The songs themselves stay.",
+                                         "Delete playlist", MessageBoxButtons.YesNo);
+            if (answer != DialogResult.Yes) return;
+
+            try
+            {
+                PlaylistService.Delete(currentPlaylist.Id, Session.UserId.Value);
+                ReloadViews(null);   // back to "All songs"
+            }
+            catch (Exception ex) { MessageBox.Show("Could not delete the playlist.\n\n" + ex.Message); 
+            }
+        }
+
+        private void songlist_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Right) return;
+
+            int i = songlist.IndexFromPoint(e.Location);
+            if (i < 0) return;
+            songlist.SelectedIndex = i;
+
+            ShowSongMenu(songlist, e.Location, songs[i]);
+        }
+
+        private void playlist_EnabledChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void playlist_Changed(object sender, EventArgs e)
+        {
+            currentPlaylist = playlist.SelectedItem as Playlist;
+            UpdateHeader();
+            LoadSongs();
+        }
+
+        private void button13_Click(object sender, EventArgs e)
+        {
+           
+        }
+
+        private void ShowSongMenu(Control anchor, Point where, Song song)
+        {
+            if (Session.isGuest)
+            {
+                MessageBox.Show("Log in to use playlists.");
+                return;
+            }
+
+            var menu = new ContextMenuStrip();
+
+            var addMenu = new ToolStripMenuItem("Add to playlist");
+            foreach (Playlist p in PlaylistService.GetForUser(Session.UserId.Value))
+            {
+                Playlist pl = p;
+                addMenu.DropDownItems.Add(pl.Name, null, (s2, a2) =>
+                {
+                    bool added = PlaylistService.AddSong(pl.Id, song.Id);
+                    MessageBox.Show(added ? "Added to " + pl.Name : "Already in " + pl.Name);
+                });
+            }
+            if (addMenu.DropDownItems.Count == 0)
+                addMenu.DropDownItems.Add("(no playlists yet)").Enabled = false;
+            menu.Items.Add(addMenu);
+
+            if (currentPlaylist != null)
+            {
+                menu.Items.Add("Remove from this playlist", null, (s2, a2) =>
+                {
+                    PlaylistService.RemoveSong(currentPlaylist.Id, song.Id);
+                    LoadSongs();
+                });
+            }
+
+            menu.Show(anchor, where);
         }
     }
 }
